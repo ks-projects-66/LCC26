@@ -1,15 +1,19 @@
 ---
-// Temporary scaffold page — replaced in Task 5A.
+// Temporary shell-verification page — replaced by the real home page in Task 5A.
+import Base from '../layouts/Base.astro';
+import SectionKicker from '../components/SectionKicker.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Luxury Cruise Collective</title>
-  </head>
-  <body>
-    <p>Luxury Cruise Collective — under construction.</p>
-  </body>
-</html>
+<Base
+  title="Luxury Cruise Collective"
+  description="A trade-only house curating the world's most private cruises for retail travel advisors."
+>
+  <section class="section wrap">
+    <SectionKicker kicker="Shell Preview" heading="Design system online" />
+    <p class="lede measure">
+      This placeholder confirms the palette, typography, navigation, and footer
+      render correctly. The home page replaces it in the build fan-out.
+    </p>
+    <p><a class="btn-gold" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/partners`}>Become a partner agency</a></p>
+  </section>
+</Base>

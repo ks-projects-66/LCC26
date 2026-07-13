@@ -1,0 +1,18 @@
+---
+interface Props {
+  kicker: string;
+  heading: string;
+  align?: 'left' | 'center';
+}
+const { kicker, heading, align = 'left' } = Astro.props;
+---
+
+<header class:list={['section-kicker', align === 'center' && 'is-center']}>
+  <span class="kicker">{kicker}</span>
+  <h2 class="serif-lg">{heading}</h2>
+</header>
+
+<style>
+  .section-kicker { margin-bottom: var(--space-5); max-width: 30ch; }
+  .is-center { margin-inline: auto; text-align: center; max-width: 40ch; }
+</style>
