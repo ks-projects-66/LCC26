@@ -1,0 +1,113 @@
+---
+// Progressive-enhancement filter. Renders labelled option rows; a small script
+// toggles visibility of [data-filterable] items inside `target` by matching
+// their data-<key> attribute. Without JS, all items simply remain visible.
+interface Group {
+  key: string; // matches data-<key> on filterable items (e.g. "region", "type")
+  label: string;
+  options: { value: string; label: string }[];
+}
+interface Props {
+  groups: Group[];
+  target: string; // CSS selector of the container holding [data-filterable] items
+  noun?: string; // singular noun for the live count, e.g. "voyage" | "vessel"
+}
+const { groups, target, noun = 'voyage' } = Astro.props;
+---
+
+<div class="filterbar" data-filterbar data-target={target} data-noun={noun}>
+  {groups.map((g) => (
+    <div class="filterbar__group" role="group" aria-label={g.label}>
+      <span class="filterbar__label">{g.label}</span>
+      <div class="filterbar__opts">
+        <button class="filterbar__opt is-active" data-key={g.key} data-value="all" aria-pressed="true">All</button>
+        {g.options.map((o) => (
+          <button class="filterbar__opt" data-key={g.key} data-value={o.value} aria-pressed="false">{o.label}</button>
+        ))}
+      </div>
+    </div>
+  ))}
+  <p class="filterbar__count muted" data-filter-count aria-live="polite"></p>
+</div>
+
+<style>
+  .filterbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+    align-items: flex-start;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .filterbar__group { display: flex; flex-direction: column; gap: 0.6rem; }
+  .filterbar__label {
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .filterbar__opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filterbar__opt {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: capitalize;
+    color: var(--mut-dark);
+    background: transparent;
+    border: 1px solid var(--line-dark);
+    padding: 0.5em 1em;
+    cursor: pointer;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+  .filterbar__opt:hover { color: var(--ivory); border-color: var(--mut-dark); }
+  .filterbar__opt.is-active {
+    color: var(--navy-950);
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .filterbar__count { margin-left: auto; align-self: flex-end; font-size: 0.78rem; }
+</style>
+
+<script>
+  document.querySelectorAll('[data-filterbar]').forEach((bar) => {
+    const targetSel = bar.getAttribute('data-target');
+    const container = targetSel ? document.querySelector(targetSel) : null;
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll<HTMLElement>('[data-filterable]'));
+    const countEl = bar.querySelector('[data-filter-count]');
+    const noun = bar.getAttribute('data-noun') || 'voyage';
+    const active: Record<string, string> = {};
+
+    const apply = () => {
+      let shown = 0;
+      items.forEach((item) => {
+        const match = Object.entries(active).every(
+          ([k, v]) => v === 'all' || item.dataset[k] === v
+        );
+        item.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = `${shown} ${shown === 1 ? noun : noun + 's'}`;
+    };
+
+    bar.querySelectorAll<HTMLButtonElement>('.filterbar__opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key!;
+        const value = btn.dataset.value!;
+        active[key] = value;
+        bar
+          .querySelectorAll(`.filterbar__opt[data-key="${key}"]`)
+          .forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+        apply();
+      });
+    });
+
+    apply();
+  });
+</script>

@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  vessel: CollectionEntry<'vessels'>;
+}
+const { vessel } = Astro.props;
+const d = vessel.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = `${base}/vessels/${vessel.id}`;
+const img = resolveImage(d.heroImage);
+const typeLabel = d.type.replace('-', ' ');
+---
+
+<a class="scard" href={href} data-type={d.type}>
+  <div class="scard__media">
+    <Image src={img} alt={d.name} widths={[400, 640, 900]} sizes="(max-width: 720px) 90vw, 380px" loading="lazy" />
+    <span class="scard__type">{typeLabel}</span>
+  </div>
+  <div class="scard__body">
+    <h3 class="serif-sm scard__name">{d.name}</h3>
+    <p class="scard__stats muted">{d.guests} guests &middot; {d.crew} crew &middot; {d.suites} suites</p>
+  </div>
+</a>
+
+<style>
+  .scard {
+    display: block;
+    position: relative;
+    border: 1px solid var(--line-dark);
+    overflow: clip;
+    transition: border-color 0.5s var(--ease);
+    height: 100%;
+  }
+  .scard:hover,
+  .scard:focus-visible { border-color: var(--gold); }
+
+  .scard__media { position: relative; aspect-ratio: 3 / 4; overflow: clip; }
+  .scard__media :global(img) {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+  .scard:hover .scard__media :global(img) { transform: scale(1.05); }
+
+  .scard__type {
+    position: absolute;
+    top: var(--space-3); left: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--navy-950);
+    background: var(--gold);
+    padding: 0.35em 0.8em;
+  }
+
+  .scard__body {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-4);
+    background: linear-gradient(0deg, rgba(8, 17, 32, 0.92) 0%, rgba(8, 17, 32, 0) 100%);
+  }
+  .scard__name { color: var(--ivory); margin-bottom: 0.2rem; }
+  .scard__stats { font-size: 0.75rem; letter-spacing: 0.06em; }
+</style>

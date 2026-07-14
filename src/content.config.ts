@@ -1,4 +1,4 @@
-import { defineCollection, reference, z } from 'astro:content';
+import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const REGIONS = [
@@ -20,7 +20,8 @@ const voyages = defineCollection({
     name: z.string(),
     region: z.enum(REGIONS),
     type: z.enum(TYPES),
-    vessel: reference('vessels'),
+    vessel: z.string(), // operating vessel name for display
+    vesselSlug: z.string().optional(), // set only when the vessel is a showcased one, for cross-linking
     nights: z.number(),
     route: z.string(), // "Venice — Kotor — Corfu"
     hook: z.string(), // one-line editorial hook
