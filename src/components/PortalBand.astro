@@ -1,0 +1,48 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+interface Props {
+  heading?: string;
+  body?: string;
+}
+
+const {
+  heading = 'Already a partner?',
+  body = 'Enter the portal for live availability, quote history and your commission statements.',
+} = Astro.props;
+---
+
+<section class="portal-band section" data-reveal>
+  <div class="wrap portal-band__inner">
+    <div class="portal-band__text">
+      <h2 class="serif-lg">{heading}</h2>
+      <p class="lede muted portal-band__body">{body}</p>
+    </div>
+    <div class="portal-band__actions">
+      <a class="btn-gold" href={`${base}/portal`}>Enter the Agent Portal</a>
+      <a class="link-underline" href={`${base}/partners`}>Request access</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portal-band {
+    background: var(--navy-900);
+    border-top: 1px solid var(--line-dark);
+  }
+  .portal-band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+  .portal-band__text { max-width: 46ch; }
+  .portal-band__body { margin-top: var(--space-2); }
+  .portal-band__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,292 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const loginUrl = `${base}/portal`;
+
+const rateCard = [
+  { voyage: 'Aegean by Sail', netFrom: '£4,950pp', commission: '14%', departure: '12 May 2027' },
+  { voyage: 'Danube Crossing', netFrom: '£3,600pp', commission: '13%', departure: '4 Jun 2027' },
+  { voyage: 'Nile & Antiquity', netFrom: '£5,400pp', commission: '15%', departure: '21 Oct 2027' },
+  { voyage: 'Fjords of the North', netFrom: '£6,200pp', commission: '14%', departure: '9 Jul 2027' },
+  { voyage: 'Antarctic Sanctuary', netFrom: '£11,800pp', commission: '16%', departure: '2 Dec 2027' },
+];
+---
+
+<Base
+  title="Trade Resources · Agent Portal"
+  description="Rates, imagery and collateral for partner agencies of Luxury Cruise Collective."
+>
+  <!--
+    Front-end gate counterpart to src/pages/portal/index.astro (V1 only, no
+    real auth). The inline script immediately below is the very first thing
+    rendered inside <main>, ahead of any gated content, and runs immediately
+    (is:inline, unbundled, unhoisted) as soon as the parser reaches it — it
+    checks sessionStorage for the 'lcc_portal' flag set by the login gate.
+    If it is absent, the visitor is redirected back to /portal before any
+    content below can be seen. The content wrapper also starts hidden in the
+    raw HTML itself (not via JS) so there is no flash for unauthorised
+    visitors even a moment before the script runs; the script reveals it
+    only once the flag check passes. Replace both this check and the one in
+    portal/index.astro with a real session check when real auth is wired in.
+  -->
+  <script is:inline define:vars={{ loginUrl }}>
+    (function () {
+      try {
+        if (sessionStorage.getItem('lcc_portal') !== '1') {
+          window.location.replace(loginUrl);
+          return;
+        }
+      } catch (e) {
+        window.location.replace(loginUrl);
+        return;
+      }
+      document.documentElement.classList.add('lcc-portal-verified');
+    })();
+  </script>
+
+  <div class="portal-gated" style="visibility:hidden">
+    <section class="section resources-head" data-reveal>
+      <div class="wrap">
+        <span class="kicker">Agent Portal</span>
+        <h1 class="serif-lg">Trade resources</h1>
+        <p class="lede measure">Welcome back. Everything here is for your desk only.</p>
+        <button class="link-underline sign-out" id="sign-out" type="button" data-login={loginUrl}>Sign out</button>
+      </div>
+    </section>
+
+    <section class="section-tight resources-brochures" data-reveal>
+      <div class="wrap">
+        <span class="kicker">Brochures &amp; Imagery</span>
+        <h2 class="serif-md">For client-facing use</h2>
+        <ul class="download-list">
+          <li class="download-row">
+            <a href="#" data-placeholder="true">
+              <span class="download-name">The Collection 2027</span>
+              <span class="download-tag">PDF</span>
+            </a>
+            <span class="muted small">(placeholder)</span>
+          </li>
+          <li class="download-row">
+            <a href="#" data-placeholder="true">
+              <span class="download-name">Vessel fact sheets</span>
+              <span class="download-tag">PDF</span>
+            </a>
+            <span class="muted small">(placeholder)</span>
+          </li>
+          <li class="download-row">
+            <a href="#" data-placeholder="true">
+              <span class="download-name">High-res imagery library</span>
+              <span class="download-tag">ZIP</span>
+            </a>
+            <span class="muted small">(placeholder)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-tight resources-rates" data-reveal>
+      <div class="wrap">
+        <span class="kicker">Rate Cards &amp; Commission</span>
+        <h2 class="serif-md">Current terms</h2>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>Voyage</th>
+                <th>Net from</th>
+                <th>Commission</th>
+                <th>Next departure</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rateCard.map((row) => (
+                <tr>
+                  <td>{row.voyage}</td>
+                  <td>{row.netFrom}</td>
+                  <td>{row.commission}</td>
+                  <td>{row.departure}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small rate-note">Figures are indicative; confirm current terms with your account manager before quoting.</p>
+      </div>
+    </section>
+
+    <section class="section-tight resources-collateral" data-reveal>
+      <div class="wrap">
+        <span class="kicker">Co-brandable Collateral</span>
+        <h2 class="serif-md">Materials for your agency</h2>
+        <p class="muted measure">
+          A small set of templates and one-pagers are available to co-brand
+          with your agency's own identity for client proposals and follow-up.
+        </p>
+        <ul class="download-list">
+          <li class="download-row">
+            <a href="#" data-placeholder="true">
+              <span class="download-name">Co-branded itinerary template</span>
+              <span class="download-tag">PDF</span>
+            </a>
+            <span class="muted small">(placeholder)</span>
+          </li>
+          <li class="download-row">
+            <a href="#" data-placeholder="true">
+              <span class="download-name">Client-facing one-pagers</span>
+              <span class="download-tag">ZIP</span>
+            </a>
+            <span class="muted small">(placeholder)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section resources-contact" data-reveal>
+      <div class="wrap">
+        <span class="kicker">Your Account Manager</span>
+        <div class="contact-card">
+          <p class="serif-md contact-name">Eleanor Vance</p>
+          <p class="muted contact-title">Partnerships Director</p>
+          <p class="contact-line"><a class="link-underline" href="mailto:eleanor.vance@luxurycruisecollective.com">eleanor.vance@luxurycruisecollective.com</a></p>
+          <p class="contact-line muted">+44 (0)20 7946 0891</p>
+          <p class="muted small contact-response">Typical response time within one business day.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Reveal handler + sign-out, gated on the same verification flag set by
+  // the inline check above. See portal/index.astro for the V1 gate notes.
+  const root = document.documentElement;
+  const gated = document.querySelector('.portal-gated') as HTMLElement | null;
+
+  if (gated && root.classList.contains('lcc-portal-verified')) {
+    gated.style.visibility = 'visible';
+  }
+
+  const signOutBtn = document.getElementById('sign-out') as HTMLButtonElement | null;
+  signOutBtn?.addEventListener('click', () => {
+    sessionStorage.removeItem('lcc_portal');
+    window.location.href = signOutBtn.dataset.login ?? '';
+  });
+</script>
+
+<style>
+  .resources-head .sign-out {
+    display: inline-block;
+    margin-top: var(--space-4);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .resources-brochures h2,
+  .resources-rates h2,
+  .resources-collateral h2 {
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .download-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .download-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .download-row a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ivory);
+    transition: color 0.3s var(--ease);
+  }
+
+  .download-row a:hover,
+  .download-row a:focus-visible {
+    color: var(--gold);
+  }
+
+  .download-tag {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--line-dark);
+    padding: 0.2em 0.6em;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .rate-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  .rate-table th {
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--line-dark);
+    white-space: nowrap;
+  }
+
+  .rate-table td {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+
+  .rate-note {
+    margin-top: var(--space-4);
+  }
+
+  .contact-card {
+    border-top: 1px solid var(--line-dark);
+    padding-top: var(--space-4);
+    max-width: 32rem;
+  }
+
+  .contact-name {
+    margin-bottom: var(--space-1);
+  }
+
+  .contact-title {
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-line {
+    margin: 0 0 var(--space-1);
+  }
+
+  .contact-response {
+    margin-top: var(--space-3);
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+import SectionKicker from '../components/SectionKicker.astro';
+import TradeForm from '../components/TradeForm.astro';
+import { resolveImage } from '../lib/images';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const deckImage = resolveImage('deck.jpg');
+---
+
+<Base
+  title="Become a Partner · Luxury Cruise Collective"
+  description="Apply for trade partnership with Luxury Cruise Collective — net rates, priority allocations, and a dedicated account manager for retail travel agencies."
+>
+  <HeroMedia image={deckImage} alt="Teak deck of a private vessel at sea" height="tall">
+    <span class="kicker">For Travel Advisors</span>
+    <h1 class="serif-xl">Become a partner agency</h1>
+  </HeroMedia>
+
+  <section class="section wrap" data-reveal>
+    <div class="measure">
+      <p class="lede">
+        Luxury Cruise Collective sells exclusively through the trade. Partnership
+        gives your agency direct access to our vessels, our rates, and the people who
+        hold both — so a client's brief can become a confirmed cabin without a single
+        wasted email.
+      </p>
+    </div>
+  </section>
+
+  <section class="section on-light" data-reveal>
+    <div class="wrap">
+      <SectionKicker kicker="What Partners Receive" heading="Terms set once, held consistently" />
+      <ol class="benefits">
+        <li>
+          <span class="numeral">01</span>
+          <div>
+            <h3 class="serif-sm">Net rates and transparent commission</h3>
+            <p class="muted">Agreed at onboarding, applied consistently across every sailing.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numeral">02</span>
+          <div>
+            <h3 class="serif-sm">Priority allocations and holds</h3>
+            <p class="muted">First call on the categories that sell out earliest, ahead of general release.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numeral">03</span>
+          <div>
+            <h3 class="serif-sm">A dedicated account manager</h3>
+            <p class="muted">One named contact who knows your agency, your clients, and your preferences.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numeral">04</span>
+          <div>
+            <h3 class="serif-sm">Ready-to-use collateral and imagery</h3>
+            <p class="muted">Client-facing material built to be sent as-is, not reworked before use.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numeral">05</span>
+          <div>
+            <h3 class="serif-sm">Fast, accurate quotes</h3>
+            <p class="muted">Returned while the enquiry is still warm, priced right the first time.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <div class="apply">
+      <div class="apply__intro">
+        <SectionKicker kicker="Apply" heading="How it works" />
+        <ol class="steps measure">
+          <li>Tell us about your agency below.</li>
+          <li>Your account manager confirms terms and access within one business day.</li>
+          <li>You quote directly from our allocations from that point on.</li>
+        </ol>
+        <p class="muted">
+          Already a partner?
+          <a class="link-underline" href={`${base}/portal`}>Enter the Agent Portal</a>
+        </p>
+      </div>
+      <div class="apply__form">
+        <TradeForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .benefits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .benefits li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--space-4);
+    align-items: start;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .benefits li .numeral {
+    font-size: clamp(1.4rem, 1rem + 1vw, 1.8rem);
+  }
+
+  .benefits h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .benefits p {
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .apply {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .apply {
+      grid-template-columns: minmax(240px, 0.85fr) 1.4fr;
+      gap: var(--space-7);
+    }
+  }
+
+  .steps {
+    list-style: decimal;
+    padding-left: 1.2em;
+    margin: var(--space-4) 0;
+  }
+
+  .steps li {
+    padding-bottom: var(--space-2);
+    color: color-mix(in srgb, var(--ivory) 88%, transparent);
+  }
+
+  .apply__intro .muted {
+    margin-top: var(--space-4);
+  }
+</style>

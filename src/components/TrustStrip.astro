@@ -1,0 +1,59 @@
+---
+interface Props {
+  membership?: string;
+  quote?: string;
+  attribution?: string;
+}
+
+const {
+  membership = 'Represented across the leading global and regional cruise trade associations, spanning ocean, river, expedition and sailing yacht operators.',
+  quote = 'LCC turns a two-week back-and-forth into a same-day quote, and the commission lands without a query.',
+  attribution = 'Travel advisor, London',
+} = Astro.props;
+---
+
+<section class="trust section" data-reveal>
+  <div class="wrap trust__inner">
+    <p class="trust__membership muted">{membership}</p>
+    <blockquote class="trust__quote">
+      <p class="serif-md">&ldquo;{quote}&rdquo;</p>
+      <cite class="trust__cite">{attribution}</cite>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .trust__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    padding-block: var(--space-6);
+  }
+  .trust__membership {
+    max-width: 46ch;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    margin: 0;
+  }
+  .trust__quote { max-width: var(--measure); margin: 0; }
+  .trust__quote p {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ivory);
+    margin: 0;
+  }
+  .trust__cite {
+    display: block;
+    margin-top: var(--space-3);
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+</style>

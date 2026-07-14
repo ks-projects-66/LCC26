@@ -1,0 +1,18 @@
+{
+  "name": "Aurelia",
+  "type": "river",
+  "narrative": "Aurelia sits low against the waterline, built to pass beneath the Rhine's oldest bridges and hold her line through Danube locks with inches to spare. Teak decking and brass fittings recall an earlier era of river travel. Her water-level suites place guests close enough to the bank to read the vineyard rows as she passes.",
+  "guests": 36,
+  "crew": 40,
+  "suites": 18,
+  "heroImage": "vessel-aurelia.jpg",
+  "gallery": ["suite-interior.jpg", "dining.jpg", "deck.jpg"],
+  "dining": "A single seating at a chef's table sourced daily from riverside markets, with regional wine pairings selected by the onboard sommelier.",
+  "experiences": [
+    "Private after-hours transit of the Iron Gates lock system",
+    "Vineyard calls with growers along the Wachau terraces",
+    "A resident historian briefing before each city arrival",
+    "Early-morning market visits with the executive chef"
+  ],
+  "featured": true
+}

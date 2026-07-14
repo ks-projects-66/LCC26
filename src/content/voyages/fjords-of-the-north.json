@@ -1,0 +1,30 @@
+{
+  "name": "Fjords of the North",
+  "region": "Norwegian Fjords",
+  "type": "expedition",
+  "vessel": "Polaris",
+  "vesselSlug": "polaris",
+  "nights": 10,
+  "route": "Bergen — Geiranger — Trollfjord — Lofoten Islands — Tromso",
+  "hook": "Bergen to the Lofoten Islands, timed for aurora season and open light.",
+  "heroImage": "voyage-fjords.jpg",
+  "itinerary": [
+    { "day": 1, "port": "Bergen", "note": "Embarkation, a walk through the Bryggen wharf before an evening departure." },
+    { "day": 2, "port": "Geirangerfjord", "note": "A zodiac cruise beneath the Seven Sisters waterfall, close enough for the spray." },
+    { "day": 3, "port": "Alesund", "note": "An Art Nouveau walking tour with a local architectural historian." },
+    { "day": 4, "port": "Trollfjord", "note": "A slow transit of the narrow fjord, engines cut for silence at the turning point." },
+    { "day": 5, "port": "Lofoten Islands (Reine)", "note": "A zodiac landing among the fishing villages, cod-drying racks still in use." },
+    { "day": 6, "port": "Lofoten Islands (Henningsvaer)", "note": "A photography-focused morning with the expedition team's resident guide." },
+    { "day": 7, "port": "Vesteralen", "note": "A whale-watching zodiac excursion off the coast, orca common in season." },
+    { "day": 8, "port": "Senja", "note": "A landing on Norway's second-largest island, hiking among fjord-cut peaks." },
+    { "day": 9, "port": "Tromso", "note": "An evening at anchor for aurora viewing, weather and latitude permitting." },
+    { "day": 10, "port": "Tromso", "note": "Disembarkation after breakfast, onward flights arranged from Tromso airport." }
+  ],
+  "idealClient": "Suited to active clients and photographers travelling in aurora season; less suited to clients wanting warm-weather beach time or minimal walking.",
+  "featured": false,
+  "commercial": {
+    "fromRate": "from EUR 8,200 pp",
+    "commission": "12% standard / 15% preferred",
+    "nextDeparture": "October 2027"
+  }
+}

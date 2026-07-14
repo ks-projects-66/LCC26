@@ -1,0 +1,18 @@
+{
+  "name": "Saphir",
+  "type": "ocean",
+  "narrative": "Saphir carries all-suite, ocean-facing accommodation and a guest count small enough to dock where larger ships cannot. Her itineraries favour fewer ports held longer, an afternoon in a harbour rather than a morning. The pace is set by the destination, not the schedule, and the ship rests at anchor more often than she sails overnight.",
+  "guests": 128,
+  "crew": 110,
+  "suites": 64,
+  "heroImage": "vessel-saphir.jpg",
+  "gallery": ["suite-interior.jpg", "dining.jpg", "cabin-detail.jpg"],
+  "dining": "Three distinct restaurants including a reservations-only tasting room, each drawing on the itinerary's regional larder.",
+  "experiences": [
+    "Overnight stays in port rather than same-day departures",
+    "Private after-hours access to museums and cathedrals",
+    "A dedicated wine cellar curated by port of call",
+    "Tender excursions to coastal towns off the main itinerary"
+  ],
+  "featured": false
+}

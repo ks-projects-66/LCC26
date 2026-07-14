@@ -1,0 +1,60 @@
+---
+interface Step {
+  label: string;
+  body: string;
+}
+interface Props {
+  kicker?: string;
+  heading?: string;
+  steps?: Step[];
+}
+
+const defaultSteps: Step[] = [
+  { label: 'Browse & curate', body: "Search the collection and shortlist against your client's brief." },
+  { label: 'Request a quote', body: 'Submit through the portal or your account manager; pricing returns the same day.' },
+  { label: 'We handle the logistics', body: 'Confirmations, documentation and shipboard requests run through us.' },
+  { label: 'You earn commission', body: 'Paid on sailing, at the rate agreed at quote.' },
+];
+
+const { kicker = 'How It Works', heading = 'Four steps, start to commission', steps = defaultSteps } = Astro.props;
+---
+
+<section class="how on-light section" data-reveal>
+  <div class="wrap">
+    <header class="how__head">
+      <span class="kicker">{kicker}</span>
+      <h2 class="serif-lg">{heading}</h2>
+    </header>
+    <ol class="how__list">
+      {steps.map((s, i) => (
+        <li class="how__item">
+          <span class="numeral">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="serif-sm how__label">{s.label}</h3>
+          <p class="how__body muted">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how__head { max-width: 40ch; margin-bottom: var(--space-5); }
+  .how__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .how__item {
+    border-top: 1px solid var(--line-light);
+    padding-top: var(--space-4);
+  }
+  .how__label { margin: 0.6rem 0 0.4rem; }
+  .how__body { font-size: 0.9rem; line-height: 1.5; margin: 0; }
+
+  @media (max-width: 760px) {
+    .how__list { grid-template-columns: 1fr; }
+  }
+</style>

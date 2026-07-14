@@ -1,0 +1,29 @@
+{
+  "name": "Danube Crossing",
+  "region": "Danube",
+  "type": "river",
+  "vessel": "Aurelia",
+  "vesselSlug": "aurelia",
+  "nights": 9,
+  "route": "Vienna — Wachau Valley — Budapest — Bratislava — Vienna",
+  "hook": "Vienna to Budapest by water, with the Wachau's vineyard terraces between.",
+  "heroImage": "voyage-danube.jpg",
+  "itinerary": [
+    { "day": 1, "port": "Vienna", "note": "Embarkation, an evening chamber concert arranged in a private Ringstrasse salon." },
+    { "day": 2, "port": "Durnstein (Wachau Valley)", "note": "A walk through the terraced vineyards, tasting at a family-run Riesling estate." },
+    { "day": 3, "port": "Melk", "note": "A private morning visit to the Benedictine abbey before public opening hours." },
+    { "day": 4, "port": "Budapest", "note": "Overnight mooring by the Chain Bridge, dinner in a Andrassy Avenue courtyard." },
+    { "day": 5, "port": "Budapest", "note": "A second day for the thermal baths at Gellert or a Parliament tour by private arrangement." },
+    { "day": 6, "port": "Bratislava", "note": "A walking tour of the old town with a stop at a family bakery for kolace." },
+    { "day": 7, "port": "Vienna", "note": "Return upriver, an afternoon at the Kunsthistorisches Museum with a private curator." },
+    { "day": 8, "port": "Vienna", "note": "A resident historian's tour of the Habsburg crypt and Spanish Riding School." },
+    { "day": 9, "port": "Vienna", "note": "Disembarkation after breakfast, transfers to city hotels or the airport." }
+  ],
+  "idealClient": "Suits cultural travellers and music lovers who will use the concert and museum arrangements; less suited to clients seeking an active, outdoor-heavy itinerary.",
+  "featured": false,
+  "commercial": {
+    "fromRate": "from EUR 6,800 pp",
+    "commission": "12% standard / 15% preferred",
+    "nextDeparture": "September 2027"
+  }
+}

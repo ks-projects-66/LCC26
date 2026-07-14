@@ -1,0 +1,18 @@
+{
+  "name": "Polaris",
+  "type": "expedition",
+  "narrative": "Polaris carries a 1A ice-class hull and a fleet of zodiacs for landings no scheduled vessel attempts. Her bridge stays open to guests through the ice. An expedition team of naturalists, glaciologists and former polar guides briefs each landing and works the zodiacs alongside the deck crew, watch after watch.",
+  "guests": 84,
+  "crew": 68,
+  "suites": 42,
+  "heroImage": "vessel-polaris.jpg",
+  "gallery": ["deck.jpg", "cabin-detail.jpg", "dining.jpg"],
+  "dining": "A single restaurant serving fixed and a la carte menus, built around the day's landings and the ship's own stores.",
+  "experiences": [
+    "Zodiac landings among penguin colonies and seal haul-outs",
+    "Open bridge access through ice navigation",
+    "Evening briefings from the resident naturalist team",
+    "Kayaking launches from the vessel in sheltered fjords"
+  ],
+  "featured": false
+}

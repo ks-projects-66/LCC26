@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMedia from '../../components/HeroMedia.astro';
+import { resolveImage } from '../../lib/images';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const heroImage = resolveImage('portal-hero.jpg');
+const resourcesUrl = `${base}/portal/resources`;
+---
+
+<!--
+  V1 FRONT-END GATE — NOT real authentication.
+  This is a placeholder trade-only gate so the site structure and pages can be
+  built ahead of real auth. The access code below is a demo credential only.
+
+  Demo access code: COLLECTIVE-26
+
+  When real auth (e.g. Supabase) is wired in, replace the <script> at the
+  bottom of this file with a real sign-in call, and set the same
+  sessionStorage key ('lcc_portal') on success (or better, replace the
+  sessionStorage check on the resources page with a real session check).
+  No other markup needs to move.
+-->
+
+<Base
+  title="Agent Portal · Luxury Cruise Collective"
+  description="Sign in to the LCC trade portal."
+>
+  <div class="portal-split">
+    <div class="portal-media">
+      <HeroMedia image={heroImage} alt="A quiet harbour at dusk, seen from the deck of a private vessel" height="tall">
+        <span class="kicker">Agent Portal</span>
+        <p class="lede measure">
+          A private space for the agencies we work with &mdash; rates, imagery
+          and collateral for your desk.
+        </p>
+      </HeroMedia>
+    </div>
+
+    <div class="portal-form-panel">
+      <div class="portal-form-wrap">
+        <span class="kicker">Trade Only</span>
+        <h1 class="serif-lg">Sign in</h1>
+        <p class="muted portal-intro">Enter your agency email and access code to continue.</p>
+
+        <form id="portal-gate-form" class="portal-form" novalidate data-resources={resourcesUrl}>
+          <div class="field">
+            <label for="agency-email">Agency email</label>
+            <input id="agency-email" name="agency-email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="access-code">Access code</label>
+            <input id="access-code" name="access-code" type="password" autocomplete="off" required />
+          </div>
+
+          <p class="form-error" id="form-error" aria-live="polite" hidden></p>
+
+          <button class="btn-solid" type="submit">Enter the portal</button>
+        </form>
+
+        <div class="portal-links">
+          <a class="link-underline" href={`${base}/partners`}>Request access</a>
+          <p class="muted small">For partner agencies of Luxury Cruise Collective.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // ---------------------------------------------------------------------
+  // V1 front-end gate only. Demo access code: COLLECTIVE-26.
+  // Replace this script with a real auth check (e.g. Supabase) once wired
+  // up; the resources page reads the same sessionStorage flag ('lcc_portal').
+  // ---------------------------------------------------------------------
+  const form = document.getElementById('portal-gate-form') as HTMLFormElement | null;
+  const errorEl = document.getElementById('form-error');
+  const DEMO_CODE = 'COLLECTIVE-26';
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const codeInput = document.getElementById('access-code') as HTMLInputElement | null;
+    const code = (codeInput?.value ?? '').trim();
+
+    if (code.toUpperCase() === DEMO_CODE) {
+      sessionStorage.setItem('lcc_portal', '1');
+      const resourcesUrl = form.dataset.resources ?? '';
+      window.location.href = resourcesUrl;
+      return;
+    }
+
+    if (errorEl) {
+      errorEl.textContent = 'Not recognised. Please check with your account manager.';
+      errorEl.hidden = false;
+    }
+  });
+</script>
+
+<style>
+  .portal-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  @media (min-width: 900px) {
+    .portal-split {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+
+  .portal-media :global(.hero-media) {
+    min-height: 44vh;
+  }
+
+  @media (min-width: 900px) {
+    .portal-media :global(.hero-media),
+    .portal-media :global(.is-tall) {
+      min-height: 100vh;
+    }
+  }
+
+  .portal-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2.5rem, 6vw, 6rem) var(--gutter);
+    background: var(--navy-950);
+  }
+
+  .portal-form-wrap {
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  .portal-form-wrap h1 {
+    margin-block: var(--space-3) var(--space-3);
+  }
+
+  .portal-intro {
+    margin-bottom: var(--space-5);
+  }
+
+  .portal-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .field label {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mut-dark);
+  }
+
+  .field input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 300;
+    padding: 0.75em 0.1em;
+    transition: border-color 0.3s var(--ease);
+  }
+
+  .field input:hover {
+    border-bottom-color: color-mix(in srgb, var(--gold) 60%, var(--line-dark));
+  }
+
+  .field input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--gold-bright);
+  }
+
+  .portal-form .btn-solid {
+    margin-top: var(--space-2);
+    align-self: flex-start;
+  }
+
+  .form-error {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--gold-bright);
+  }
+
+  .portal-links {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .portal-links .small {
+    font-size: var(--small);
+  }
+</style>

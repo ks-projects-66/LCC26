@@ -1,0 +1,27 @@
+{
+  "name": "Aegean by Sail",
+  "region": "Aegean",
+  "type": "sailing-yacht",
+  "vessel": "Sirocco",
+  "vesselSlug": "sirocco",
+  "nights": 7,
+  "route": "Athens — Hydra — Milos — Santorini — Naxos — Mykonos — Athens",
+  "hook": "The Cyclades under canvas, anchored off harbours the ferries never reach.",
+  "heroImage": "voyage-aegean.jpg",
+  "itinerary": [
+    { "day": 1, "port": "Athens (Piraeus)", "note": "Embarkation in the late afternoon, first dinner at anchor off the Saronic coast." },
+    { "day": 2, "port": "Hydra", "note": "Anchorage below the old harbour; no cars, a walk up to the monastery of Profitis Ilias." },
+    { "day": 3, "port": "Milos", "note": "A swim call at Kleftiko's sea caves before a private tasting of local kalathaki cheese." },
+    { "day": 4, "port": "Santorini", "note": "Approach by tender to Ammoudi Bay, avoiding the cruise-ship cable car queue at Fira." },
+    { "day": 5, "port": "Naxos", "note": "A drive inland to the marble villages of Apeiranthos with a resident guide." },
+    { "day": 6, "port": "Mykonos", "note": "An early arrival ahead of the day-trip fleet, dinner ashore in Little Venice." },
+    { "day": 7, "port": "Athens (Piraeus)", "note": "Disembarkation after breakfast, transfers arranged to city or airport." }
+  ],
+  "idealClient": "Best suited to repeat sailing clients and honeymooners who prize a quiet anchorage over a marina berth; less suited to guests wanting a full entertainment programme.",
+  "featured": true,
+  "commercial": {
+    "fromRate": "from EUR 9,400 pp",
+    "commission": "12% standard / 15% preferred",
+    "nextDeparture": "May 2027"
+  }
+}

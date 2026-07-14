@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMedia from '../../components/HeroMedia.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { resolveImage } from '../../lib/images';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const heroImg = resolveImage(d.heroImage);
+const dateLabel = d.date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const others = (await getCollection('journal'))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+---
+
+<Base title={`${d.title} · Luxury Cruise Collective`} description={d.excerpt}>
+  <HeroMedia image={heroImg} alt={d.title} height="tall">
+    <span class="kicker">{d.category}</span>
+    <h1 class="serif-xl">{d.title}</h1>
+    <p class="meta muted">{dateLabel}</p>
+  </HeroMedia>
+
+  <section class="section wrap" data-reveal>
+    <article class="prose measure">
+      <p class="lede standfirst">{d.excerpt}</p>
+      <Content />
+    </article>
+  </section>
+
+  <div class="wrap"><div class="hairline"></div></div>
+
+  <section class="section-tight wrap" data-reveal>
+    <header class="section-kicker">
+      <span class="kicker">Continue Reading</span>
+      <h2 class="serif-lg">More from the Journal</h2>
+    </header>
+    <div class="grid-cards">
+      {others.map((p) => <JournalCard post={p} />)}
+    </div>
+    <p class="back">
+      <a class="link-underline" href={`${base}/journal`}>Back to the Journal</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .meta {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: var(--space-2);
+  }
+
+  .standfirst {
+    margin-bottom: var(--space-5);
+    font-style: italic;
+  }
+
+  .hairline {
+    border-top: 1px solid var(--line-dark);
+    margin: 0;
+  }
+
+  .back { margin-top: var(--space-5); }
+
+  .prose :global(h2) {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: var(--serif-md);
+    color: var(--ivory);
+    margin: var(--space-6) 0 var(--space-3);
+    line-height: 1.15;
+  }
+  .prose :global(h2)::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: var(--space-3);
+  }
+  .prose :global(p) {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--ivory) 92%, transparent);
+    margin: 0 0 var(--space-4);
+  }
+  .prose :global(ul) {
+    margin: 0 0 var(--space-4);
+    padding-left: 1.4em;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--ivory) 92%, transparent);
+  }
+  .prose :global(li) { margin-bottom: 0.5em; }
+  .prose :global(strong) {
+    color: var(--gold-bright);
+    font-weight: 500;
+  }
+  .prose :global(a) {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+    transition: color 0.3s var(--ease);
+  }
+  .prose :global(a:hover),
+  .prose :global(a:focus-visible) {
+    color: var(--gold-bright);
+  }
+  .prose :global(blockquote) {
+    margin: var(--space-5) 0;
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--gold);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--serif-sm);
+    line-height: 1.5;
+    color: var(--ivory);
+  }
+  .prose :global(blockquote) :global(p) {
+    margin-bottom: 0;
+  }
+</style>

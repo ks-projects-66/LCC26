@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMedia from '../../components/HeroMedia.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import VesselCard from '../../components/VesselCard.astro';
+import { resolveImage } from '../../lib/images';
+import { getCollection } from 'astro:content';
+
+const vessels = (await getCollection('vessels')).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return a.data.name.localeCompare(b.data.name);
+});
+
+const typeLabels: Record<string, string> = {
+  ocean: 'Ocean',
+  river: 'River',
+  expedition: 'Expedition',
+  'sailing-yacht': 'Sailing Yacht',
+};
+const types = [...new Set(vessels.map((v) => v.data.type))];
+
+const groups = [
+  {
+    key: 'type',
+    label: 'Type',
+    options: types.map((t) => ({ value: t, label: typeLabels[t] ?? t })),
+  },
+];
+
+const heroImg = resolveImage('vessel-sirocco.jpg');
+---
+
+<Base
+  title="Vessels · Luxury Cruise Collective"
+  description="The vessels of Luxury Cruise Collective — each one built for a single kind of water, presented for the trade with the intimacy figures that define her."
+>
+  <HeroMedia image={heroImg} alt="A sailing yacht at anchor" height="tall">
+    <span class="kicker">The Fleet</span>
+    <h1 class="serif-xl">Signature Vessels</h1>
+    <p class="lede measure">
+      Four vessels, four waters. Each one is built for where she sails —
+      filter by type to find the right ship for your client.
+    </p>
+  </HeroMedia>
+
+  <section class="section wrap" data-reveal>
+    <FilterBar groups={groups} target="#vessel-grid" noun="vessel" />
+
+    <div id="vessel-grid" class="grid-cards">
+      {vessels.map((v) => (
+        <div data-filterable data-type={v.data.type}>
+          <VesselCard vessel={v} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

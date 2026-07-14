@@ -1,0 +1,18 @@
+{
+  "name": "Sirocco",
+  "type": "sailing-yacht",
+  "narrative": "Sirocco moves under sail whenever the meltemi allows, engines held in reserve. She anchors off islands with no ferry pier and no cruise quay, reached by tender alone. The aft deck, shaded by her mainsail's boom, seats the full guest complement for a single unhurried dinner as the sun goes down over the anchorage.",
+  "guests": 32,
+  "crew": 28,
+  "suites": 16,
+  "heroImage": "vessel-sirocco.jpg",
+  "gallery": ["deck.jpg", "suite-interior.jpg", "cabin-detail.jpg"],
+  "dining": "An open-air table on the aft deck, built around the morning's catch and produce carried aboard at each island call.",
+  "experiences": [
+    "Anchorage-only calls at harbours with no cruise infrastructure",
+    "A dawn swim off the tender before other vessels arrive",
+    "Sail-handling with the deck crew for guests who ask",
+    "Island tavernas arranged privately after the crowds have left"
+  ],
+  "featured": true
+}

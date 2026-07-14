@@ -1,0 +1,30 @@
+{
+  "name": "Nile and Antiquity",
+  "region": "Nile & Red Sea",
+  "type": "river",
+  "vessel": "Meroe",
+  "nights": 11,
+  "route": "Cairo — Luxor — Edfu — Kom Ombo — Aswan — Abu Simbel",
+  "hook": "Luxor to Abu Simbel with a private Egyptologist at every temple.",
+  "heroImage": "voyage-nile.jpg",
+  "itinerary": [
+    { "day": 1, "port": "Cairo", "note": "Arrival and a private viewing of the Tutankhamun galleries ahead of general admission." },
+    { "day": 2, "port": "Cairo (Giza)", "note": "The pyramid plateau at first light, entry to a closed inner chamber by arrangement." },
+    { "day": 3, "port": "Luxor", "note": "Fly to Luxor, embark, an evening felucca sail past Banana Island." },
+    { "day": 4, "port": "Luxor (West Bank)", "note": "The Valley of the Kings before the heat, then Hatshepsut's temple at Deir el-Bahari." },
+    { "day": 5, "port": "Luxor (Karnak)", "note": "A private sound-free tour of Karnak's hypostyle hall at opening time." },
+    { "day": 6, "port": "Edfu", "note": "The Temple of Horus, reached by horse-drawn caleche from the riverbank." },
+    { "day": 7, "port": "Kom Ombo", "note": "The dual temple to Sobek and Horus, timed for the late-afternoon light on the reliefs." },
+    { "day": 8, "port": "Aswan", "note": "The Philae temple by boat, followed by a Nubian village visit and tea." },
+    { "day": 9, "port": "Aswan (Abu Simbel)", "note": "A dawn flight to Abu Simbel for Ramesses II's temple before the tour buses arrive." },
+    { "day": 10, "port": "Aswan", "note": "A felucca sail among Aswan's granite islands, sunset over the First Cataract." },
+    { "day": 11, "port": "Aswan", "note": "Disembarkation after breakfast, onward flights arranged to Cairo or home." }
+  ],
+  "idealClient": "Best for first-time Egypt clients who want a private Egyptologist alongside the standard sites, rather than a self-guided or dahabiya-style trip.",
+  "featured": false,
+  "commercial": {
+    "fromRate": "from USD 7,900 pp",
+    "commission": "12% standard / 15% preferred",
+    "nextDeparture": "November 2027"
+  }
+}

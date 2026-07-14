@@ -1,0 +1,27 @@
+{
+  "name": "Mekong Passage",
+  "region": "Mekong",
+  "type": "river",
+  "vessel": "Lan Diep",
+  "nights": 8,
+  "route": "Siem Reap — Kampong Cham — Phnom Penh — Sa Dec — My Tho",
+  "hook": "Siem Reap to the Mekong Delta, a slow river crossing of two countries.",
+  "heroImage": "voyage-mekong.jpg",
+  "itinerary": [
+    { "day": 1, "port": "Siem Reap", "note": "Arrival, a sunset visit to Angkor Wat's outer galleries ahead of the coach groups." },
+    { "day": 2, "port": "Siem Reap (Tonle Sap)", "note": "A small-boat crossing of the lake to embark, passing floating villages en route." },
+    { "day": 3, "port": "Kampong Cham", "note": "A cycling tour among rubber plantations, a stop at a family-run silk workshop." },
+    { "day": 4, "port": "Phnom Penh", "note": "A private early visit to the Royal Palace before public opening hours." },
+    { "day": 5, "port": "Phnom Penh", "note": "A guided walk through the Central Market and a riverside lunch of amok fish." },
+    { "day": 6, "port": "Tan Chau (border crossing)", "note": "Passage into Vietnam, a stop at a floating fish farm on the Vietnamese side." },
+    { "day": 7, "port": "Sa Dec", "note": "A visit to the colonial-era house that inspired Marguerite Duras's The Lover." },
+    { "day": 8, "port": "My Tho", "note": "A sampan transfer through coconut-lined canals before disembarkation." }
+  ],
+  "idealClient": "Best for Asia-experienced couples who want unhurried river time rather than a packed sightseeing schedule; less suited to first-time Southeast Asia travellers.",
+  "featured": false,
+  "commercial": {
+    "fromRate": "from USD 5,600 pp",
+    "commission": "12% standard / 15% preferred",
+    "nextDeparture": "January 2028"
+  }
+}

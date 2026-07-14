@@ -1,0 +1,166 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMedia from '../../components/HeroMedia.astro';
+import VesselCard from '../../components/VesselCard.astro';
+import { resolveImage } from '../../lib/images';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const voyages = await getCollection('voyages');
+  return voyages.map((voyage) => ({
+    params: { slug: voyage.id },
+    props: { voyage },
+  }));
+}
+
+const { voyage } = Astro.props;
+const d = voyage.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const heroImg = resolveImage(d.heroImage);
+
+const vessel = d.vesselSlug ? await getEntry('vessels', d.vesselSlug) : undefined;
+---
+
+<Base title={`${d.name} · Luxury Cruise Collective`} description={d.hook}>
+  <HeroMedia image={heroImg} alt={`${d.name} — ${d.route}`} height="full">
+    <span class="kicker">{d.region}</span>
+    <h1 class="serif-xl">{d.name}</h1>
+    <p class="lede measure voyage-meta">{d.route} &middot; {d.nights} nights</p>
+  </HeroMedia>
+
+  <section class="section wrap" data-reveal>
+    <p class="serif-md hook measure">{d.hook}</p>
+  </section>
+
+  <section class="section-tight on-light" data-reveal>
+    <div class="wrap">
+      <aside class="ideal">
+        <span class="kicker">For your client</span>
+        <p class="ideal__text measure">{d.idealClient}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <header class="section-kicker">
+      <span class="kicker">The Itinerary</span>
+      <h2 class="serif-lg">Day by day</h2>
+    </header>
+    <ol class="rail">
+      {d.itinerary.map((stop) => (
+        <li class="rail__item">
+          <span class="rail__day numeral">{stop.day}</span>
+          <div class="rail__body">
+            <h3 class="serif-sm rail__port">{stop.port}</h3>
+            <p class="rail__note muted">{stop.note}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <header class="section-kicker">
+      <span class="kicker">The Vessel</span>
+      <h2 class="serif-lg">Aboard {d.vessel}</h2>
+    </header>
+    {vessel ? (
+      <div class="vessel-panel">
+        <VesselCard vessel={vessel} />
+      </div>
+    ) : (
+      <p class="lede measure">This itinerary operates aboard {d.vessel}.</p>
+    )}
+  </section>
+
+  <section class="section-tight wrap" data-reveal>
+    <div class="commercial">
+      <span class="kicker">For the Advisor</span>
+      <dl class="commercial__list">
+        <div class="commercial__row">
+          <dt>From</dt>
+          <dd>{d.commercial.fromRate}</dd>
+        </div>
+        <div class="commercial__row">
+          <dt>Commission</dt>
+          <dd>{d.commercial.commission}</dd>
+        </div>
+        <div class="commercial__row">
+          <dt>Next departure</dt>
+          <dd>{d.commercial.nextDeparture}</dd>
+        </div>
+      </dl>
+      <p class="commercial__note muted">
+        Full net rates and allocations are held in the Agent Portal.
+        <a class="link-underline" href={`${base}/portal`}>Enter the portal</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <div class="closing">
+      <a class="btn-gold" href={`${base}/partners`}>Become a partner agency</a>
+      <a class="link-underline" href={`${base}/voyages`}>Back to the collection</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .voyage-meta { font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.04em; }
+
+  .hook {
+    font-style: italic;
+    font-weight: 300;
+    color: color-mix(in srgb, var(--ivory) 90%, transparent);
+  }
+
+  .ideal { max-width: 60ch; }
+  .ideal__text { font-family: var(--font-serif); font-size: var(--serif-sm); line-height: 1.4; margin: 0; }
+
+  .rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--line-dark);
+  }
+  .rail__item {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4) 0 var(--space-4) var(--space-5);
+    position: relative;
+  }
+  .rail__item + .rail__item { border-top: 1px solid var(--line-dark); }
+  .rail__day {
+    position: absolute;
+    left: calc(var(--space-5) * -1 + 1px);
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    width: 2.4rem;
+    text-align: center;
+    background: var(--navy-950);
+  }
+  .rail__port { color: var(--ivory); margin-bottom: 0.3rem; }
+  .rail__note { margin: 0; max-width: 60ch; }
+
+  .vessel-panel { max-width: 420px; }
+
+  .commercial {
+    border: 1px solid var(--line-dark);
+    padding: var(--space-4) var(--space-5);
+    max-width: 46ch;
+  }
+  .commercial__list { margin: 0 0 var(--space-3); }
+  .commercial__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.85rem;
+    padding: 0.35em 0;
+  }
+  .commercial__row + .commercial__row { border-top: 1px solid var(--line-dark); }
+  .commercial__row dt { color: var(--mut-dark); font-weight: 400; }
+  .commercial__row dd { margin: 0; text-align: right; }
+  .commercial__note { font-size: 0.78rem; display: flex; align-items: center; gap: 0.75em; flex-wrap: wrap; }
+
+  .closing { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+</style>

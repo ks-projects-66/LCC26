@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base
+  title="Journal · Luxury Cruise Collective"
+  description="Notes for advisors on itinerary craft, new launches, and the destinations we rate — from the desk of Luxury Cruise Collective."
+>
+  <section class="section wrap" data-reveal>
+    <header class="journal-header">
+      <h1 class="serif-xl">Journal</h1>
+      <p class="lede measure">
+        Notes for advisors — itinerary craft, launches, and the destinations we rate.
+      </p>
+    </header>
+
+    <div class="grid-cards">
+      {posts.map((post) => <JournalCard post={post} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .journal-header { margin-bottom: var(--space-6); }
+  .journal-header h1 { margin-bottom: var(--space-3); }
+</style>

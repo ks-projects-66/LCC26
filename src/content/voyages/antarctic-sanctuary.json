@@ -1,0 +1,34 @@
+{
+  "name": "Antarctic Sanctuary",
+  "region": "Antarctica",
+  "type": "expedition",
+  "vessel": "Polaris",
+  "vesselSlug": "polaris",
+  "nights": 14,
+  "route": "Ushuaia — Drake Passage — Antarctic Peninsula — South Shetland Islands — Ushuaia",
+  "hook": "The seventh continent, reached by ice-class ship and zodiac landing.",
+  "heroImage": "voyage-antarctica.jpg",
+  "itinerary": [
+    { "day": 1, "port": "Ushuaia", "note": "Embarkation at the world's southernmost port, an evening briefing on the Drake crossing." },
+    { "day": 2, "port": "Drake Passage", "note": "A full day at sea, seabird identification on deck with the expedition ornithologist." },
+    { "day": 3, "port": "Drake Passage", "note": "A second sea day, lectures on ice formation and the history of Antarctic exploration." },
+    { "day": 4, "port": "Antarctic Peninsula (Cierva Cove)", "note": "First zodiac landing among gentoo penguin colonies and grounded icebergs." },
+    { "day": 5, "port": "Antarctic Peninsula (Neko Harbour)", "note": "A continental landing with a climb for a view over the bay's calving glacier." },
+    { "day": 6, "port": "Antarctic Peninsula (Paradise Bay)", "note": "A zodiac cruise among blue ice, weather permitting a kayak launch." },
+    { "day": 7, "port": "Lemaire Channel", "note": "A slow transit of the narrow channel, humpback whales frequent in these waters." },
+    { "day": 8, "port": "Antarctic Peninsula (Petermann Island)", "note": "A landing among Adelie penguins at the southernmost point of the voyage." },
+    { "day": 9, "port": "South Shetland Islands (Deception Island)", "note": "A landing inside a flooded volcanic caldera, remnants of a whaling station ashore." },
+    { "day": 10, "port": "South Shetland Islands (Half Moon Island)", "note": "A chinstrap penguin colony landing, seals hauled out along the shoreline." },
+    { "day": 11, "port": "Drake Passage", "note": "Return crossing begins, a recap of the peninsula's wildlife with the naturalist team." },
+    { "day": 12, "port": "Drake Passage", "note": "A second return sea day, a private disembarkation briefing over dinner." },
+    { "day": 13, "port": "Drake Passage", "note": "Final approach to the Beagle Channel, last chance for seabird sightings on deck." },
+    { "day": 14, "port": "Ushuaia", "note": "Disembarkation after breakfast, onward flights arranged via Buenos Aires." }
+  ],
+  "idealClient": "For seasoned, high-spend travellers completing the seventh continent; not a fit for first-time expedition guests without prior small-ship experience.",
+  "featured": true,
+  "commercial": {
+    "fromRate": "POA",
+    "commission": "12% standard / 15% preferred",
+    "nextDeparture": "December 2027"
+  }
+}

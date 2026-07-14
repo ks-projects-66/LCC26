@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMedia from '../../components/HeroMedia.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import VoyageCard from '../../components/VoyageCard.astro';
+import { resolveImage } from '../../lib/images';
+import { getCollection } from 'astro:content';
+
+const voyages = (await getCollection('voyages')).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return a.data.name.localeCompare(b.data.name);
+});
+
+const regions = [...new Set(voyages.map((v) => v.data.region))].sort();
+
+const typeLabels: Record<string, string> = {
+  ocean: 'Ocean',
+  river: 'River',
+  expedition: 'Expedition',
+  'sailing-yacht': 'Sailing Yacht',
+};
+const typeOrder = ['ocean', 'river', 'expedition', 'sailing-yacht'] as const;
+
+const groups = [
+  {
+    key: 'region',
+    label: 'Region',
+    options: regions.map((r) => ({ value: r, label: r })),
+  },
+  {
+    key: 'type',
+    label: 'Type',
+    options: typeOrder.map((t) => ({ value: t, label: typeLabels[t] })),
+  },
+];
+
+const heroImg = resolveImage('voyage-aegean.jpg');
+---
+
+<Base
+  title="Voyages · Luxury Cruise Collective"
+  description="The full collection of private voyages curated by Luxury Cruise Collective for advisors, spanning sail, river, expedition and ocean."
+>
+  <HeroMedia image={heroImg} alt="A sailing yacht at anchor in the Aegean" height="tall">
+    <span class="kicker">The Collection</span>
+    <h1 class="serif-xl">Voyages</h1>
+    <p class="lede measure">
+      Every itinerary here has been sailed, checked, and priced for the trade.
+      Filter by region or vessel type to find the right fit for your client.
+    </p>
+  </HeroMedia>
+
+  <section class="section wrap" data-reveal>
+    <FilterBar groups={groups} target="#voyage-grid" noun="voyage" />
+
+    <div id="voyage-grid" class="grid-cards">
+      {voyages.map((v) => (
+        <div class="cell" data-filterable data-region={v.data.region} data-type={v.data.type}>
+          <VoyageCard voyage={v} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

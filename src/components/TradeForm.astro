@@ -1,0 +1,234 @@
+---
+// Restrained trade enquiry form. Progressive-enhanced: works as a plain POST
+// to Formspree without JS, and is intercepted by fetch when JS is available
+// so we can show an inline success/error state instead of a redirect.
+const formId = `trade-form-${Math.random().toString(36).slice(2, 10)}`;
+const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
+---
+
+<div class="trade-form" id={formId}>
+  <form class="trade-form__form" action={FORMSPREE_ACTION} method="POST">
+    <div class="trade-form__grid">
+      <div class="field">
+        <label for={`${formId}-agency`}>Agency name</label>
+        <input
+          id={`${formId}-agency`}
+          name="agency"
+          type="text"
+          autocomplete="organization"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for={`${formId}-contact`}>Contact name</label>
+        <input
+          id={`${formId}-contact`}
+          name="contact"
+          type="text"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for={`${formId}-email`}>Work email</label>
+        <input
+          id={`${formId}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for={`${formId}-phone`}>Phone</label>
+        <input
+          id={`${formId}-phone`}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+        />
+      </div>
+
+      <div class="field">
+        <label for={`${formId}-country`}>Country</label>
+        <input
+          id={`${formId}-country`}
+          name="country"
+          type="text"
+          autocomplete="country-name"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for={`${formId}-network`}>Consortium / network (optional)</label>
+        <input id={`${formId}-network`} name="network" type="text" />
+      </div>
+
+      <div class="field field--full">
+        <label for={`${formId}-message`}>Message</label>
+        <textarea id={`${formId}-message`} name="message" rows="5"></textarea>
+      </div>
+
+      <!-- Honeypot: left empty by humans, filled by bots. Hidden from sight
+           and from screen readers and tab order, but still submitted. -->
+      <div class="sr-only" aria-hidden="true">
+        <label for={`${formId}-gotcha`}>Leave this field blank</label>
+        <input
+          id={`${formId}-gotcha`}
+          name="_gotcha"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field field--full trade-form__actions">
+        <button type="submit" class="btn-solid">Request partnership</button>
+      </div>
+    </div>
+  </form>
+
+  <p class="trade-form__status trade-form__status--success lede" data-role="success" hidden>
+    Thank you — we'll be in touch within one business day.
+  </p>
+
+  <p class="trade-form__status trade-form__status--error muted" data-role="error" hidden>
+    Something went wrong sending this. Please write to us directly at
+    <a class="link-underline" href="mailto:partners@luxurycruisecollective.com">partners@luxurycruisecollective.com</a>.
+  </p>
+</div>
+
+<!-- TODO: replace YOUR_FORM_ID with real Formspree endpoint (see ASSETS.md) -->
+<script define:vars={{ formId }}>
+  const root = document.getElementById(formId);
+  const form = root.querySelector('form');
+  const successEl = root.querySelector('[data-role="success"]');
+  const errorEl = root.querySelector('[data-role="error"]');
+
+  const FORMSPREE = 'https://formspree.io/f/YOUR_FORM_ID';
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorEl.hidden = true;
+
+    const data = new FormData(form);
+
+    if (data.get('_gotcha')) {
+      // Honeypot tripped: pretend to succeed, submit nothing.
+      form.hidden = true;
+      successEl.hidden = false;
+      return;
+    }
+
+    try {
+      const response = await fetch(FORMSPREE, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        form.hidden = true;
+        successEl.hidden = false;
+      } else {
+        errorEl.hidden = false;
+      }
+    } catch {
+      errorEl.hidden = false;
+    }
+  });
+</script>
+
+<style>
+  .trade-form__form {
+    padding-top: var(--space-2);
+  }
+
+  .trade-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5) var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .trade-form__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .field label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mut-dark);
+    margin-bottom: var(--space-2);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line-dark);
+    padding: 0.7em 0;
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 300;
+    border-radius: 0;
+    transition: border-color 0.3s var(--ease);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 7.5em;
+    line-height: 1.6;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--mut-dark);
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--gold-bright);
+  }
+
+  .trade-form__actions {
+    margin-top: var(--space-2);
+  }
+
+  .trade-form__status {
+    margin-top: var(--space-4);
+  }
+
+  .trade-form__status--success {
+    color: var(--gold-bright);
+  }
+
+  /* On cream (.on-light) sections, restore readable tones for the form. */
+  :global(.on-light) .field label {
+    color: var(--mut-light);
+  }
+  :global(.on-light) .field input,
+  :global(.on-light) .field textarea {
+    color: var(--ink);
+    border-bottom-color: var(--line-light);
+  }
+  :global(.on-light) .field input:focus,
+  :global(.on-light) .field textarea:focus {
+    border-color: var(--gold);
+  }
+</style>
