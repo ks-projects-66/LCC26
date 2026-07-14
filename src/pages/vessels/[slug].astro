@@ -79,7 +79,7 @@ const ratio = (d.guests / d.crew).toFixed(1);
       <div class="gallery">
         {galleryImgs.map((img, i) => (
           <div class:list={['gallery__item', i === 0 && 'gallery__item--wide']}>
-            <Image src={img} alt={`${d.name} — detail`} widths={[480, 760, 1100]} sizes="(max-width: 720px) 90vw, 50vw" loading="lazy" />
+            <Image src={img} alt={`${d.name} detail`} widths={[480, 760, 1100]} sizes="(max-width: 720px) 90vw, 50vw" loading="lazy" />
           </div>
         ))}
       </div>
@@ -113,7 +113,7 @@ const ratio = (d.guests / d.crew).toFixed(1);
       </>
     ) : (
       <p class="lede measure">
-        Itineraries aboard {d.name} are released seasonally — your account manager
+        Itineraries aboard {d.name} are released seasonally. Your account manager
         holds the current schedule.
         <a class="link-underline" href={`${base}/voyages`}>See the full collection</a>
       </p>
@@ -146,9 +146,7 @@ const ratio = (d.guests / d.crew).toFixed(1);
   .metrics__item .kicker { margin: 0; }
 
   .narrative {
-    font-style: italic;
-    font-weight: 300;
-    color: color-mix(in srgb, var(--ivory) 92%, transparent);
+    color: var(--ink-soft);
   }
 
   .gallery {

@@ -5,7 +5,7 @@
   "vessel": "Polaris",
   "vesselSlug": "polaris",
   "nights": 14,
-  "route": "Ushuaia — Drake Passage — Antarctic Peninsula — South Shetland Islands — Ushuaia",
+  "route": "Ushuaia / Drake Passage / Antarctic Peninsula / South Shetland Islands / Ushuaia",
   "hook": "The seventh continent, reached by ice-class ship and zodiac landing.",
   "heroImage": "voyage-antarctica.jpg",
   "itinerary": [
@@ -24,7 +24,7 @@
     { "day": 13, "port": "Drake Passage", "note": "Final approach to the Beagle Channel, last chance for seabird sightings on deck." },
     { "day": 14, "port": "Ushuaia", "note": "Disembarkation after breakfast, onward flights arranged via Buenos Aires." }
   ],
-  "idealClient": "For seasoned, high-spend travellers completing the seventh continent; not a fit for first-time expedition guests without prior small-ship experience.",
+  "idealClient": "For seasoned, high-spend travellers completing the seventh continent with prior small-ship experience.",
   "featured": true,
   "commercial": {
     "fromRate": "POA",

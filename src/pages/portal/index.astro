@@ -9,7 +9,7 @@ const resourcesUrl = `${base}/portal/resources`;
 ---
 
 <!--
-  V1 FRONT-END GATE — NOT real authentication.
+  V1 FRONT-END GATE. This is not real authentication.
   This is a placeholder trade-only gate so the site structure and pages can be
   built ahead of real auth. The access code below is a demo credential only.
 
@@ -92,7 +92,7 @@ const resourcesUrl = `${base}/portal/resources`;
     }
 
     if (errorEl) {
-      errorEl.textContent = 'Not recognised. Please check with your account manager.';
+      errorEl.textContent = 'We could not verify that access code. Please check with your account manager.';
       errorEl.hidden = false;
     }
   });
@@ -127,7 +127,7 @@ const resourcesUrl = `${base}/portal/resources`;
     align-items: center;
     justify-content: center;
     padding: clamp(2.5rem, 6vw, 6rem) var(--gutter);
-    background: var(--navy-950);
+    background: var(--porcelain);
   }
 
   .portal-form-wrap {
@@ -161,14 +161,14 @@ const resourcesUrl = `${base}/portal/resources`;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--mut-dark);
+    color: var(--muted);
   }
 
   .field input {
     background: transparent;
     border: none;
-    border-bottom: 1px solid var(--line-dark);
-    color: var(--ivory);
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 300;
@@ -177,12 +177,12 @@ const resourcesUrl = `${base}/portal/resources`;
   }
 
   .field input:hover {
-    border-bottom-color: color-mix(in srgb, var(--gold) 60%, var(--line-dark));
+    border-bottom-color: var(--mineral);
   }
 
   .field input:focus-visible {
     outline: none;
-    border-bottom-color: var(--gold-bright);
+    border-bottom-color: var(--mineral);
   }
 
   .portal-form .btn-solid {
@@ -194,7 +194,7 @@ const resourcesUrl = `${base}/portal/resources`;
     margin: 0;
     font-family: var(--font-sans);
     font-size: 0.85rem;
-    color: var(--gold-bright);
+    color: var(--mineral);
   }
 
   .portal-links {

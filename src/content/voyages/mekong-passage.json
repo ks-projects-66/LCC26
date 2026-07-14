@@ -4,7 +4,7 @@
   "type": "river",
   "vessel": "Lan Diep",
   "nights": 8,
-  "route": "Siem Reap — Kampong Cham — Phnom Penh — Sa Dec — My Tho",
+  "route": "Siem Reap / Kampong Cham / Phnom Penh / Sa Dec / My Tho",
   "hook": "Siem Reap to the Mekong Delta, a slow river crossing of two countries.",
   "heroImage": "voyage-mekong.jpg",
   "itinerary": [
@@ -17,7 +17,7 @@
     { "day": 7, "port": "Sa Dec", "note": "A visit to the colonial-era house that inspired Marguerite Duras's The Lover." },
     { "day": 8, "port": "My Tho", "note": "A sampan transfer through coconut-lined canals before disembarkation." }
   ],
-  "idealClient": "Best for Asia-experienced couples who want unhurried river time rather than a packed sightseeing schedule; less suited to first-time Southeast Asia travellers.",
+  "idealClient": "Best suited to Asia-experienced couples seeking unhurried river time and a lighter sightseeing rhythm.",
   "featured": false,
   "commercial": {
     "fromRate": "from USD 5,600 pp",

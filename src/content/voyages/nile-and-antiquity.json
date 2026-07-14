@@ -4,7 +4,7 @@
   "type": "river",
   "vessel": "Meroe",
   "nights": 11,
-  "route": "Cairo — Luxor — Edfu — Kom Ombo — Aswan — Abu Simbel",
+  "route": "Cairo / Luxor / Edfu / Kom Ombo / Aswan / Abu Simbel",
   "hook": "Luxor to Abu Simbel with a private Egyptologist at every temple.",
   "heroImage": "voyage-nile.jpg",
   "itinerary": [
@@ -20,7 +20,7 @@
     { "day": 10, "port": "Aswan", "note": "A felucca sail among Aswan's granite islands, sunset over the First Cataract." },
     { "day": 11, "port": "Aswan", "note": "Disembarkation after breakfast, onward flights arranged to Cairo or home." }
   ],
-  "idealClient": "Best for first-time Egypt clients who want a private Egyptologist alongside the standard sites, rather than a self-guided or dahabiya-style trip.",
+  "idealClient": "Best suited to first-time Egypt clients seeking a private Egyptologist alongside the principal sites.",
   "featured": false,
   "commercial": {
     "fromRate": "from USD 7,900 pp",

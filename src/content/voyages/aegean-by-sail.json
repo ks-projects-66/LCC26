@@ -5,7 +5,7 @@
   "vessel": "Sirocco",
   "vesselSlug": "sirocco",
   "nights": 7,
-  "route": "Athens — Hydra — Milos — Santorini — Naxos — Mykonos — Athens",
+  "route": "Athens / Hydra / Milos / Santorini / Naxos / Mykonos / Athens",
   "hook": "The Cyclades under canvas, anchored off harbours the ferries never reach.",
   "heroImage": "voyage-aegean.jpg",
   "itinerary": [
@@ -17,7 +17,7 @@
     { "day": 6, "port": "Mykonos", "note": "An early arrival ahead of the day-trip fleet, dinner ashore in Little Venice." },
     { "day": 7, "port": "Athens (Piraeus)", "note": "Disembarkation after breakfast, transfers arranged to city or airport." }
   ],
-  "idealClient": "Best suited to repeat sailing clients and honeymooners who prize a quiet anchorage over a marina berth; less suited to guests wanting a full entertainment programme.",
+  "idealClient": "Best suited to repeat sailing clients and honeymooners who value quiet anchorages and flexible days.",
   "featured": true,
   "commercial": {
     "fromRate": "from EUR 9,400 pp",

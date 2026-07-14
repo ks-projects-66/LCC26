@@ -38,15 +38,15 @@ const { groups, target, noun = 'voyage' } = Astro.props;
     align-items: flex-start;
     padding-bottom: var(--space-4);
     margin-bottom: var(--space-5);
-    border-bottom: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line);
   }
   .filterbar__group { display: flex; flex-direction: column; gap: 0.6rem; }
   .filterbar__label {
     font-family: var(--font-sans);
     font-size: 0.64rem;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--mineral);
   }
   .filterbar__opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .filterbar__opt {
@@ -54,18 +54,18 @@ const { groups, target, noun = 'voyage' } = Astro.props;
     font-size: 0.72rem;
     letter-spacing: 0.1em;
     text-transform: capitalize;
-    color: var(--mut-dark);
+    color: var(--muted);
     background: transparent;
-    border: 1px solid var(--line-dark);
+    border: 1px solid var(--line-strong);
     padding: 0.5em 1em;
     cursor: pointer;
     transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
   }
-  .filterbar__opt:hover { color: var(--ivory); border-color: var(--mut-dark); }
+  .filterbar__opt:hover { color: var(--ink); border-color: var(--mineral); }
   .filterbar__opt.is-active {
-    color: var(--navy-950);
-    background: var(--gold);
-    border-color: var(--gold);
+    color: var(--chalk);
+    background: var(--mineral);
+    border-color: var(--mineral);
   }
   .filterbar__count { margin-left: auto; align-self: flex-end; font-size: 0.78rem; }
 </style>

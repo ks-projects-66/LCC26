@@ -1,11 +1,11 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const links = [
-  { label: 'The Collective', href: `${base}/about` },
+  { label: 'The collective', href: `${base}/about` },
   { label: 'Voyages', href: `${base}/voyages` },
   { label: 'Vessels', href: `${base}/vessels` },
   { label: 'Journal', href: `${base}/journal` },
-  { label: 'For Agents', href: `${base}/partners` },
+  { label: 'For advisors', href: `${base}/partners` },
 ];
 const current = Astro.url.pathname.replace(/\/$/, '');
 const isActive = (href: string) => current === href || (href !== base && current.startsWith(href));
@@ -13,162 +13,58 @@ const isActive = (href: string) => current === href || (href !== base && current
 
 <header class="nav" data-nav>
   <div class="nav__inner wrap-wide">
-    <a class="nav__brand" href={`${base}/`} aria-label="Luxury Cruise Collective — home">
-      <span class="nav__brand-line">Luxury Cruise</span>
-      <span class="nav__brand-line nav__brand-line--2">Collective</span>
+    <a class="nav__brand" href={`${base}/`} aria-label="Luxury Cruise Collective home">
+      <span>Luxury Cruise</span><strong>Collective</strong>
     </a>
-
     <nav class="nav__links" aria-label="Primary">
-      {links.map((l) => (
-        <a
-          href={l.href}
-          class:list={['nav__link', isActive(l.href) && 'is-active']}
-          aria-current={isActive(l.href) ? 'page' : undefined}
-        >
-          {l.label}
-        </a>
-      ))}
+      {links.map((l) => <a href={l.href} class:list={['nav__link', isActive(l.href) && 'is-active']} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
     </nav>
-
     <div class="nav__actions">
-      <a class="btn-gold nav__portal" href={`${base}/portal`}>Agent Portal</a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-drawer" data-nav-toggle>
-        <span class="sr-only">Menu</span>
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-      </button>
+      <a class="nav__portal link-underline" href={`${base}/portal`}>Agent portal</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-drawer" data-nav-toggle><span class="sr-only">Open menu</span><span></span><span></span></button>
     </div>
   </div>
-
   <div class="nav__drawer" id="nav-drawer" data-nav-drawer hidden>
-    <nav aria-label="Primary mobile">
-      {links.map((l) => (
-        <a href={l.href} class="nav__drawer-link">{l.label}</a>
-      ))}
-      <a class="btn-gold nav__drawer-portal" href={`${base}/portal`}>Agent Portal</a>
+    <nav class="wrap" aria-label="Primary mobile">
+      {links.map((l) => <a href={l.href} class="nav__drawer-link">{l.label}</a>)}
+      <a class="btn-primary nav__drawer-portal" href={`${base}/portal`}>Agent portal</a>
     </nav>
   </div>
 </header>
 
 <style>
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: color-mix(in srgb, var(--navy-950) 82%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line-dark);
-  }
-  .nav__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: 1rem;
-  }
-  .nav__brand {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-    font-family: var(--font-sans);
-    font-weight: 400;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    font-size: 0.72rem;
-    color: var(--ivory);
-  }
-  .nav__brand-line--2 { color: var(--gold); margin-top: 0.28em; }
-
-  .nav__links {
-    display: flex;
-    gap: clamp(1rem, 2.4vw, 2.4rem);
-    margin-inline: auto;
-  }
-  .nav__link {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--mut-dark);
-    padding-block: 0.5rem;
-    position: relative;
-    transition: color 0.35s var(--ease);
-  }
-  .nav__link:hover,
-  .nav__link:focus-visible,
-  .nav__link.is-active { color: var(--ivory); }
-  .nav__link.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: 0;
-    width: 100%; height: 1px;
-    background: var(--gold);
-  }
-
-  .nav__actions { display: flex; align-items: center; gap: var(--space-3); }
-  .nav__portal { padding: 0.7em 1.3em; font-size: 0.7rem; }
-
-  .nav__toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 40px; height: 40px;
-    background: transparent;
-    border: 1px solid var(--line-dark);
-    cursor: pointer;
-  }
-  .nav__toggle-bar {
-    display: block;
-    width: 18px; height: 1px;
-    margin-inline: auto;
-    background: var(--gold);
-    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
-  }
-  .nav[data-open] .nav__toggle-bar:nth-child(2) { transform: translateY(3px) rotate(45deg); }
-  .nav[data-open] .nav__toggle-bar:nth-child(3) { transform: translateY(-3px) rotate(-45deg); }
-
-  .nav__drawer {
-    border-top: 1px solid var(--line-dark);
-    padding: var(--space-4) var(--gutter) var(--space-5);
-    background: var(--navy-900);
-  }
-  .nav__drawer nav { display: flex; flex-direction: column; gap: var(--space-3); }
-  .nav__drawer-link {
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ivory);
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--line-dark);
-  }
-  .nav__drawer-portal { margin-top: var(--space-3); justify-content: center; }
-
-  @media (max-width: 860px) {
-    .nav__links { display: none; }
-    .nav__portal { display: none; }
-    .nav__toggle { display: flex; }
-  }
+  .nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--chalk) 94%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .nav__inner { min-height: 76px; display: flex; align-items: center; gap: var(--space-4); }
+  .nav__brand { display: flex; flex-direction: column; flex-shrink: 0; font-size: .62rem; font-weight: 750; letter-spacing: .16em; line-height: 1.2; text-transform: uppercase; }
+  .nav__brand strong { color: var(--mineral); font-weight: 750; margin-top: .18em; }
+  .nav__links { display: flex; gap: clamp(.9rem, 2vw, 2.1rem); margin-inline: auto; }
+  .nav__link { position: relative; padding: .5rem 0; font-size: .66rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); transition: color .25s var(--ease); }
+  .nav__link:hover, .nav__link:focus-visible, .nav__link.is-active { color: var(--ink); }
+  .nav__link.is-active::after { content: ""; position: absolute; height: 1px; background: var(--mineral); left: 0; right: 0; bottom: 0; }
+  .nav__actions { display: flex; align-items: center; margin-left: auto; }
+  .nav__portal { white-space: nowrap; }
+  .nav__toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; }
+  .nav__toggle span:not(.sr-only) { display: block; width: 18px; height: 1px; margin: 4px auto; background: var(--ink); transition: transform .25s var(--ease); }
+  .nav[data-open] .nav__toggle span:nth-child(2) { transform: translateY(2.5px) rotate(45deg); }
+  .nav[data-open] .nav__toggle span:nth-child(3) { transform: translateY(-2.5px) rotate(-45deg); }
+  .nav__drawer { padding: var(--space-4) 0 var(--space-5); background: var(--chalk); border-top: 1px solid var(--line); }
+  .nav__drawer nav { display: grid; gap: 0; }
+  .nav__drawer-link { padding: .9rem 0; font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+  .nav__drawer-portal { margin-top: var(--space-4); width: fit-content; }
+  @media (max-width: 900px) { .nav__links, .nav__portal { display: none; } .nav__toggle { display: block; } }
 </style>
 
 <script>
-  const nav = document.querySelector('[data-nav]');
-  const toggle = document.querySelector('[data-nav-toggle]');
-  const drawer = document.querySelector('[data-nav-drawer]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-nav-drawer]');
+  const close = () => { nav?.removeAttribute('data-open'); drawer?.setAttribute('hidden', ''); toggle?.setAttribute('aria-expanded', 'false'); };
   if (nav && toggle && drawer) {
     toggle.addEventListener('click', () => {
       const open = nav.hasAttribute('data-open');
-      if (open) {
-        nav.removeAttribute('data-open');
-        drawer.setAttribute('hidden', '');
-        toggle.setAttribute('aria-expanded', 'false');
-      } else {
-        nav.setAttribute('data-open', '');
-        drawer.removeAttribute('hidden');
-        toggle.setAttribute('aria-expanded', 'true');
-      }
+      if (open) close(); else { nav.setAttribute('data-open', ''); drawer.removeAttribute('hidden'); toggle.setAttribute('aria-expanded', 'true'); }
     });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
   }
 </script>

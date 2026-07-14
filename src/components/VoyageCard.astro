@@ -2,68 +2,10 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { resolveImage } from '../lib/images';
-
-interface Props {
-  voyage: CollectionEntry<'voyages'>;
-}
-const { voyage } = Astro.props;
-const d = voyage.data;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const href = `${base}/voyages/${voyage.id}`;
-const img = resolveImage(d.heroImage);
+interface Props { voyage: CollectionEntry<'voyages'>; }
+const { voyage } = Astro.props; const d = voyage.data; const base = import.meta.env.BASE_URL.replace(/\/$/, ''); const href = `${base}/voyages/${voyage.id}`; const img = resolveImage(d.heroImage);
 ---
-
-<a class="vcard" href={href} data-region={d.region} data-type={d.type}>
-  <div class="vcard__media">
-    <Image src={img} alt={`${d.name} — ${d.route}`} widths={[400, 640, 900]} sizes="(max-width: 720px) 90vw, 380px" loading="lazy" />
-  </div>
-  <div class="vcard__body">
-    <span class="kicker vcard__region">{d.region}</span>
-    <h3 class="serif-sm vcard__name">{d.name}</h3>
-    <p class="vcard__route muted">{d.route}</p>
-    <p class="vcard__hook">{d.hook}</p>
-    <span class="vcard__meta muted">{d.nights} nights &middot; {d.type.replace('-', ' ')}</span>
-  </div>
-</a>
-
+<a class="vcard" href={href} data-region={d.region} data-type={d.type}><div class="vcard__media"><Image src={img} alt={`${d.name}, ${d.route}`} widths={[400, 640, 900]} sizes="(max-width: 720px) 90vw, 480px" loading="lazy" /></div><div class="vcard__body"><p class="kicker">{d.region}</p><h3 class="serif-sm">{d.name}</h3><p class="vcard__route">{d.route}</p><p class="vcard__meta">{d.nights} nights · {d.type.replace('-', ' ')}</p></div></a>
 <style>
-  .vcard {
-    display: flex;
-    flex-direction: column;
-    background: var(--navy-900);
-    border: 1px solid var(--line-dark);
-    transition: transform 0.5s var(--ease), border-color 0.5s var(--ease);
-    height: 100%;
-  }
-  .vcard:hover,
-  .vcard:focus-visible { transform: translateY(-4px); border-color: var(--gold); }
-
-  .vcard__media { overflow: clip; aspect-ratio: 4 / 3; }
-  .vcard__media :global(img) {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.9s var(--ease);
-  }
-  .vcard:hover .vcard__media :global(img) { transform: scale(1.05); }
-
-  .vcard__body { padding: var(--space-4); display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-  .vcard__region { margin-bottom: 0.2rem; }
-  .vcard__name { color: var(--ivory); }
-  .vcard__route { font-size: 0.82rem; letter-spacing: 0.04em; }
-  .vcard__hook {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 1.05rem;
-    line-height: 1.35;
-    color: color-mix(in srgb, var(--ivory) 82%, transparent);
-    margin: 0.3rem 0 0.6rem;
-  }
-  .vcard__meta {
-    margin-top: auto;
-    font-family: var(--font-sans);
-    font-size: 0.7rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    text-transform: capitalize;
-  }
+  .vcard { display: grid; grid-template-columns: .95fr 1.05fr; min-height: 210px; border-top: 1px solid var(--line-strong); color: var(--ink); transition: background-color .3s var(--ease); }.vcard:hover, .vcard:focus-visible { background: var(--porcelain); }.vcard__media { overflow: hidden; }.vcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }.vcard:hover .vcard__media :global(img) { transform: scale(1.04); }.vcard__body { display: flex; flex-direction: column; justify-content: center; padding: var(--space-4); }.vcard__body .kicker { margin-bottom: .7rem; }.vcard__route { margin: .45rem 0; color: var(--muted); font-size: .84rem; }.vcard__meta { margin: 0; font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--mineral); } @media (max-width: 520px) { .vcard { grid-template-columns: 1fr; }.vcard__media { aspect-ratio: 16 / 9; } }
 </style>

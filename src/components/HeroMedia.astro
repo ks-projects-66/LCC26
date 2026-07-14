@@ -1,96 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-
-interface Props {
-  image: ImageMetadata;
-  video?: string;      // path under /public (already BASE_URL-prefixed by caller) or undefined
-  alt: string;
-  height?: 'full' | 'tall';
-}
+interface Props { image: ImageMetadata; video?: string; alt: string; height?: 'full' | 'tall'; }
 const { image, video, alt, height = 'full' } = Astro.props;
 ---
-
 <div class:list={['hero-media', height === 'full' ? 'is-full' : 'is-tall']}>
-  {video ? (
-    <video
-      class="hero-media__video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster={image.src}
-      aria-hidden="true"
-    >
-      <source src={video} type="video/mp4" />
-    </video>
-    <Image class="hero-media__poster-fallback sr-only" src={image} alt={alt} widths={[1200]} sizes="1px" />
-  ) : (
-    <Image
-      class="hero-media__img"
-      src={image}
-      alt={alt}
-      widths={[960, 1440, 1920, 2400]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-  )}
-  <div class="hero-media__scrim"></div>
-  <div class="hero-media__content">
-    <slot />
-  </div>
+  {video ? <video class="hero-media__visual" autoplay muted loop playsinline preload="metadata" poster={image.src} aria-hidden="true"><source src={video} type="video/mp4" /></video> : <Image class="hero-media__visual" src={image} alt={alt} widths={[960, 1440, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />}
+  <div class="hero-media__content"><slot /></div>
 </div>
-
 <style>
-  .hero-media {
-    position: relative;
-    width: 100%;
-    overflow: clip;
-    display: grid;
-    isolation: isolate;
-    background: var(--navy-950);
-  }
-  .is-full { min-height: min(92vh, 900px); }
-  .is-tall { min-height: min(66vh, 620px); }
-
-  .hero-media__video,
-  .hero-media__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-  }
-
-  /* Slow Ken Burns drift on still images; suppressed for reduced motion */
-  .hero-media__img {
-    animation: kenburns 22s var(--ease) both;
-    transform-origin: 60% 40%;
-  }
-  @keyframes kenburns {
-    from { transform: scale(1.08); }
-    to   { transform: scale(1); }
-  }
-
-  .hero-media__scrim {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(180deg, rgba(8, 17, 32, 0.55) 0%, rgba(8, 17, 32, 0.15) 34%, rgba(8, 17, 32, 0.65) 100%),
-      radial-gradient(120% 80% at 50% 100%, rgba(8, 17, 32, 0.6), transparent 60%);
-  }
-
-  .hero-media__content {
-    align-self: end;
-    width: min(100% - var(--gutter) * 2, var(--wrap));
-    margin-inline: auto;
-    padding-block: clamp(2.5rem, 8vh, 6rem);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-media__img { animation: none; transform: none; }
-  }
+  .hero-media { position: relative; display: grid; align-items: end; min-height: min(68vh, 760px); overflow: clip; background: var(--ink); color: var(--chalk); isolation: isolate; }
+  .is-full { min-height: min(80vh, 880px); } .is-tall { min-height: min(60vh, 650px); }
+  .hero-media__visual { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .hero-media::after { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--ink) 42%, transparent); }
+  .hero-media__content { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; padding-block: clamp(2.5rem, 8vh, 6rem); text-shadow: 0 1px 18px rgb(0 0 0 / .25); }
+  .hero-media :global(.kicker) { color: var(--mist); } .hero-media :global(.lede) { color: var(--chalk); }
 </style>

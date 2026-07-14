@@ -2,97 +2,26 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const year = 2026;
 const nav = [
-  { label: 'The Collective', href: `${base}/about` },
-  { label: 'Voyages', href: `${base}/voyages` },
-  { label: 'Vessels', href: `${base}/vessels` },
-  { label: 'Journal', href: `${base}/journal` },
-  { label: 'Become a Partner', href: `${base}/partners` },
-  { label: 'Agent Portal', href: `${base}/portal` },
+  { label: 'The collective', href: `${base}/about` }, { label: 'Voyages', href: `${base}/voyages` },
+  { label: 'Vessels', href: `${base}/vessels` }, { label: 'Journal', href: `${base}/journal` },
+  { label: 'Partnership', href: `${base}/partners` }, { label: 'Agent portal', href: `${base}/portal` },
 ];
 ---
-
 <footer class="foot">
   <div class="foot__inner wrap-wide">
-    <div class="foot__brand">
-      <p class="foot__wordmark">Luxury Cruise<br /><span>Collective</span></p>
-      <p class="foot__note muted">
-        A trade-only house. We represent our collection to retail travel
-        advisors and their clients; we do not sell direct.
-      </p>
-    </div>
-
-    <nav class="foot__nav" aria-label="Footer">
-      {nav.map((l) => <a href={l.href} class="foot__link">{l.label}</a>)}
-    </nav>
-
-    <div class="foot__contact">
-      <span class="kicker">Trade Enquiries</span>
-      <a class="foot__mail link-underline" href="mailto:partners@luxurycruisecollective.com">partners@luxurycruisecollective.com</a>
-      <p class="foot__hours muted">By appointment · London &amp; Sydney</p>
-    </div>
+    <div><p class="foot__wordmark">Luxury Cruise <span>Collective</span></p><p class="foot__note">A private cruise house for travel advisors. We represent a deliberately small collection of vessels.</p></div>
+    <nav class="foot__nav" aria-label="Footer">{nav.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <div class="foot__contact"><p class="kicker">Trade enquiries</p><a class="link-underline" href="mailto:partners@luxurycruisecollective.com">partners@luxurycruisecollective.com</a><p>London &amp; Sydney · by appointment</p></div>
   </div>
-
-  <div class="foot__base wrap-wide">
-    <p class="muted">&copy; {year} Luxury Cruise Collective. Trade only.</p>
-    <p class="muted foot__a11y">
-      Designed to WCAG AA. <a href={`${base}/about`} class="foot__link-quiet">Accessibility</a>
-    </p>
-  </div>
+  <div class="foot__base wrap-wide"><span>© {year} Luxury Cruise Collective. Trade only.</span><span>Designed for considered journeys.</span></div>
 </footer>
-
 <style>
-  .foot {
-    background: var(--navy-900);
-    border-top: 1px solid var(--line-dark);
-    padding-top: var(--space-6);
-  }
-  .foot__inner {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding-bottom: var(--space-6);
-  }
-  .foot__wordmark {
-    font-family: var(--font-sans);
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    line-height: 1.7;
-    margin-bottom: var(--space-3);
-  }
-  .foot__wordmark span { color: var(--gold); }
-  .foot__note { max-width: 34ch; font-size: 0.9rem; }
-
-  .foot__nav { display: flex; flex-direction: column; gap: 0.6rem; }
-  .foot__link {
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--mut-dark);
-    transition: color 0.3s var(--ease);
-    width: fit-content;
-  }
-  .foot__link:hover,
-  .foot__link:focus-visible { color: var(--gold); }
-
-  .foot__contact { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
-  .foot__mail { font-size: 0.78rem; }
-  .foot__hours { font-size: 0.85rem; }
-
-  .foot__base {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--line-dark);
-    font-size: var(--small);
-  }
-  .foot__link-quiet { color: var(--mut-dark); text-decoration: underline; text-underline-offset: 3px; }
-  .foot__link-quiet:hover { color: var(--gold); }
-
-  @media (max-width: 760px) {
-    .foot__inner { grid-template-columns: 1fr; gap: var(--space-5); }
-  }
+  .foot { background: var(--ink); color: var(--chalk); padding-top: var(--space-6); }
+  .foot__inner { display: grid; grid-template-columns: 1.25fr .65fr 1fr; gap: clamp(2rem, 6vw, 7rem); padding-bottom: var(--space-6); }
+  .foot__wordmark { font-size: .74rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; line-height: 1.5; } .foot__wordmark span { color: var(--mist); display: block; }
+  .foot__note, .foot__contact p:not(.kicker) { max-width: 35ch; color: color-mix(in srgb, var(--chalk) 68%, transparent); font-size: .88rem; }
+  .foot__nav { display: grid; align-content: start; gap: .6rem; } .foot__nav a { width: fit-content; font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: color-mix(in srgb, var(--chalk) 72%, transparent); } .foot__nav a:hover, .foot__nav a:focus-visible { color: var(--mist); }
+  .foot__contact { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; } .foot__contact .kicker { color: var(--mist); } .foot__contact .link-underline { color: var(--chalk); text-transform: none; letter-spacing: .02em; font-size: .8rem; }
+  .foot__base { border-top: 1px solid color-mix(in srgb, var(--chalk) 18%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: var(--space-3); color: color-mix(in srgb, var(--chalk) 58%, transparent); font-size: .7rem; letter-spacing: .05em; }
+  @media (max-width: 760px) { .foot__inner { grid-template-columns: 1fr; gap: var(--space-5); } }
 </style>

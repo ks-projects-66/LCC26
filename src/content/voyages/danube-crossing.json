@@ -5,7 +5,7 @@
   "vessel": "Aurelia",
   "vesselSlug": "aurelia",
   "nights": 9,
-  "route": "Vienna — Wachau Valley — Budapest — Bratislava — Vienna",
+  "route": "Vienna / Wachau Valley / Budapest / Bratislava / Vienna",
   "hook": "Vienna to Budapest by water, with the Wachau's vineyard terraces between.",
   "heroImage": "voyage-danube.jpg",
   "itinerary": [
@@ -19,7 +19,7 @@
     { "day": 8, "port": "Vienna", "note": "A resident historian's tour of the Habsburg crypt and Spanish Riding School." },
     { "day": 9, "port": "Vienna", "note": "Disembarkation after breakfast, transfers to city hotels or the airport." }
   ],
-  "idealClient": "Suits cultural travellers and music lovers who will use the concert and museum arrangements; less suited to clients seeking an active, outdoor-heavy itinerary.",
+  "idealClient": "Suits cultural travellers and music lovers drawn to concert and museum arrangements.",
   "featured": false,
   "commercial": {
     "fromRate": "from EUR 6,800 pp",

@@ -5,7 +5,7 @@
   "vessel": "Polaris",
   "vesselSlug": "polaris",
   "nights": 10,
-  "route": "Bergen — Geiranger — Trollfjord — Lofoten Islands — Tromso",
+  "route": "Bergen / Geiranger / Trollfjord / Lofoten Islands / Tromso",
   "hook": "Bergen to the Lofoten Islands, timed for aurora season and open light.",
   "heroImage": "voyage-fjords.jpg",
   "itinerary": [
@@ -20,7 +20,7 @@
     { "day": 9, "port": "Tromso", "note": "An evening at anchor for aurora viewing, weather and latitude permitting." },
     { "day": 10, "port": "Tromso", "note": "Disembarkation after breakfast, onward flights arranged from Tromso airport." }
   ],
-  "idealClient": "Suited to active clients and photographers travelling in aurora season; less suited to clients wanting warm-weather beach time or minimal walking.",
+  "idealClient": "Suited to active clients and photographers travelling in aurora season.",
   "featured": false,
   "commercial": {
     "fromRate": "from EUR 8,200 pp",

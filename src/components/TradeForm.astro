@@ -1,7 +1,7 @@
 ---
 // Restrained trade enquiry form. Progressive-enhanced: works as a plain POST
 // to Formspree without JS, and is intercepted by fetch when JS is available
-// so we can show an inline success/error state instead of a redirect.
+// so we can show an inline success/error state and keep the visitor on this page.
 const formId = `trade-form-${Math.random().toString(36).slice(2, 10)}`;
 const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
 ---
@@ -93,7 +93,7 @@ const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
   </form>
 
   <p class="trade-form__status trade-form__status--success lede" data-role="success" hidden>
-    Thank you — we'll be in touch within one business day.
+    Thank you. We will be in touch within one business day.
   </p>
 
   <p class="trade-form__status trade-form__status--error muted" data-role="error" hidden>
@@ -170,7 +170,7 @@ const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--mut-dark);
+    color: var(--muted);
     margin-bottom: var(--space-2);
   }
 
@@ -179,12 +179,12 @@ const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-strong);
     padding: 0.7em 0;
-    color: var(--ivory);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: 450;
     border-radius: 0;
     transition: border-color 0.3s var(--ease);
   }
@@ -197,13 +197,13 @@ const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
 
   .field input::placeholder,
   .field textarea::placeholder {
-    color: var(--mut-dark);
+    color: var(--muted);
   }
 
   .field input:focus,
   .field textarea:focus {
     outline: none;
-    border-color: var(--gold-bright);
+    border-color: var(--mineral);
   }
 
   .trade-form__actions {
@@ -215,20 +215,20 @@ const FORMSPREE_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
   }
 
   .trade-form__status--success {
-    color: var(--gold-bright);
+    color: var(--mineral);
   }
 
   /* On cream (.on-light) sections, restore readable tones for the form. */
   :global(.on-light) .field label {
-    color: var(--mut-light);
+    color: var(--muted);
   }
   :global(.on-light) .field input,
   :global(.on-light) .field textarea {
     color: var(--ink);
-    border-bottom-color: var(--line-light);
+    border-bottom-color: var(--line-strong);
   }
   :global(.on-light) .field input:focus,
   :global(.on-light) .field textarea:focus {
-    border-color: var(--gold);
+    border-color: var(--mineral);
   }
 </style>
